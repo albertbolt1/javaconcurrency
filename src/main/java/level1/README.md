@@ -30,7 +30,10 @@
 
 ### Problem 3: Interrupt
 
-- 
+- `Thread.sleep(1000)` in main only puts main to sleep; the worker keeps running meanwhile.
+- `interrupt()` doesn't stop the worker; it only sets an interrupted flag on it. When the worker is sleeping, the interrupt wakes it up and `sleep` throws `InterruptedException` inside the worker thread (not in main), so the worker's `catch` runs and it can exit. If the worker isn't sleeping at that moment, the flag stays set and the exception comes at the next `sleep`.
+- A worker that never sleeps or waits never gets the exception, so its loop has to check `Thread.currentThread().isInterrupted()` itself.
+- If the loop checks the flag and the thread isn't sleeping, the next check sees `true` and the loop exits. If the thread is sleeping, it wakes up inside the loop body and `sleep` throws, but `sleep` also clears the flag (back to `false`), so a loop that only reads the flag would keep running. So in the `catch` either `break`, or set the flag back to `true` with `Thread.currentThread().interrupt()` so the loop condition sees it and exits.
 
 ### Problem 4: Daemon threads
 
