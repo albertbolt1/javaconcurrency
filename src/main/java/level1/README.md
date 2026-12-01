@@ -37,7 +37,8 @@
 
 ### Problem 4: Daemon threads
 
-- 
+- Threads I create from `main` are non-daemon threads by default (a new thread inherits daemon status from the thread that creates it). `setDaemon(true)` must be called before `start()`.
+- When the last non-daemon thread finishes, the JVM exits, and any daemon threads still running are terminated (abruptly, without finishing their work or running `finally` blocks).
 
 ## Gotchas / mistakes
 
