@@ -24,7 +24,9 @@
 
 ### Problem 2: Join
 
-- 
+- False sharing: each core has its own L1 cache and holds a copy of the cache line it is working on. The 5 elements of the array lie on the same cache line, so every core running one of the threads holds a copy of that same line (there is no guarantee that each thread gets its own core; the OS decides, and it only hurts when threads really run at the same time on different cores). When one core writes to it, the line becomes dirty and the coherence policy (like MESI) marks the other cores' copies invalid. Each of those cores then has to fetch the latest line again before its next write, and that causes the lag. The result stays correct; only performance suffers. Fix: keep a local sum per thread and write it to the array once at the end.
+- `thread.join()`: the calling thread (main here, but it can be any thread) waits for that thread to finish its job and only moves on after that. The thread being joined is not blocked; it keeps running. If it has already finished, `join()` returns immediately.
+- Start all the threads first and then join them all, so they run in parallel. Calling `start()` and `join()` together in one loop makes them run one after another.
 
 ### Problem 3: Interrupt
 
