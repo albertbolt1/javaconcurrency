@@ -10,6 +10,26 @@ Ordered by difficulty. For each: write a runnable `main`, and verify the result 
 
 ## Level 2: Shared state & synchronization
 5. **Race condition** – Two threads each increment a shared `int` 100_000 times. Show the wrong result, then fix it with (a) `synchronized`, (b) `ReentrantLock`, (c) `AtomicInteger`. Compare timings.
+   - 5.0 Ways to share an object between threads (do these first; files in `level2/p05/a_sharing/`):
+     - 5.0.1 Static field
+     - 5.0.2 Constructor injection
+     - 5.0.3 One `Runnable`, two threads
+     - 5.0.4 Setter or method parameter
+     - 5.0.5 Lambda capturing a holder (own object, `int[]`)
+     - 5.0.6 Anonymous class
+     - 5.0.7 Inner class vs static nested class
+     - 5.0.8 Singleton
+     - 5.0.9 Not shared: `extends Thread` with an instance field
+   - 5.1 (files in `level2/p05/b_race/`) Broken counter: two threads share ONE counter object; run 10 times, print min/max.
+   - 5.2 Why it breaks: try 1, 2, 4, 8 threads; explain the read/add/write steps of `counter++`.
+   - 5.3 `synchronized` method.
+   - 5.4 `synchronized` block with a private lock; lock on `this` vs private object vs class.
+   - 5.5 `ReentrantLock` in try/finally; `tryLock()`; fair lock; what if you forget `unlock()`.
+   - 5.6 `AtomicInteger.incrementAndGet()`, then a hand-written `compareAndSet` retry loop.
+   - 5.7 `volatile` is not enough: show a volatile counter is still wrong.
+   - 5.8 Check-then-act: bank withdraw `if (balance >= amt)` race; fix it.
+   - 5.9 Reentrancy: nested `synchronized` and a twice-locked `ReentrantLock` (`getHoldCount`).
+   - 5.10 Timing: all four versions with 1, 2, 4, 8 threads (warm-up, average of runs).
 6. **Ping-Pong** – Two threads print "ping" and "pong" alternately, 10 times each, using `wait/notify`.
 7. **Odd/Even printer** – Two threads print 1..20, one odd and one even, in order.
 8. **Print in sequence** – Three threads print A, B, C in order, repeated 5 times (ABCABC...).
@@ -22,7 +42,7 @@ Ordered by difficulty. For each: write a runnable `main`, and verify the result 
 13. **BlockingQueue version** – Redo with `ArrayBlockingQueue`; implement clean shutdown using a poison pill.
 
 ## Level 4: Executors & thread pools
-14. **Fixed pool** – Submit 20 tasks to a pool of 4; print which thread ran each.
+14. **Fixed pool** – Submit 20 tasks to a pool of 4; print which thread ran each. Also: have the tasks share one object (another way of sharing state).
 15. **Future** – Submit `Callable<Integer>` tasks (sleep random time, return square). Collect results with `Future.get()`; use `invokeAll` and `invokeAny`.
 16. **Timeouts** – `future.get(timeout)` and cancelling a slow task.
 17. **ScheduledExecutorService** – Heartbeat every 1s for 5s; also a one-shot delayed task.
@@ -75,4 +95,5 @@ Ordered by difficulty. For each: write a runnable `main`, and verify the result 
 ## Stretch
 - Write a stress test harness that runs any solution 1000× and detects flakiness.
 - Use `jstack`/VisualVM to inspect your deadlock (#9) live.
+- Share state with `ThreadLocal` (the opposite case: each thread gets its own copy).
 - Read about the Java Memory Model (happens-before) and explain why #10 breaks.
