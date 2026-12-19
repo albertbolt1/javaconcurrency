@@ -20,6 +20,7 @@ Ordered by difficulty. For each: write a runnable `main`, and verify the result 
      - 5.0.7 Inner class vs static nested class
      - 5.0.8 Singleton
      - 5.0.9 Not shared: `extends Thread` with an instance field
+     - 5.0.10 `this` in a lambda vs an anonymous class
    - 5.1 (files in `level2/p05/b_race/`) Broken counter: two threads share ONE counter object; run 10 times, print min/max.
    - 5.2 Why it breaks: try 1, 2, 4, 8 threads; explain the read/add/write steps of `counter++`.
    - 5.3 `synchronized` method.
@@ -97,3 +98,17 @@ Ordered by difficulty. For each: write a runnable `main`, and verify the result 
 - Use `jstack`/VisualVM to inspect your deadlock (#9) live.
 - Share state with `ThreadLocal` (the opposite case: each thread gets its own copy).
 - Read about the Java Memory Model (happens-before) and explain why #10 breaks.
+
+## Basic Java (files in `src/main/java/basics/`)
+
+Small exercises on Java basics that came up while doing the concurrency problems.
+
+1. **Static vs instance fields** – Make a class Box with a static int total and an instance int size. Create 3 Box objects, set each size differently and add each size to total. Print total and every size. Then access the static field through the class name and through an instance and note what the compiler/IDE says.
+2. **What a static method cannot do** – In a class with an instance field and an instance method, try to use the field and call the method from main (a static method). Read both compile errors. Then fix each error in two ways: make the member static, or create an object first.
+3. **Inner class vs static nested class** – Write an Outer class with an instance field, one inner class and one static nested class. Create both from main (the inner one needs an Outer object, outer.new Inner()). Show the inner class reading the outer field and explain why the static nested one cannot.
+4. **this** – Write a class with a constructor whose parameter has the same name as the field (use this.x = x). Print this inside an instance method and try it in a static method to read the error. Use this to call another constructor (this(...)).
+5. **Private constructor** – Write a class with a private constructor and a static factory method create(). Try new on it from another class and read the error. Then try from a static nested class of the same outer class and see it compile.
+6. **Autoboxing and the Integer cache** – Compare Integer a = 127, b = 127 and Integer c = 1000, d = 1000 with == and equals(). Print System.identityHashCode for each. Explain why a primitive int has no identity hash of its own (this is what confused S01 and S09).
+7. **References and pass by value** – Write a method that takes an int, a String and a Counter object and tries to change each (reassign the parameter, and change a field). Print the caller's values afterward. Explain which changes are visible to the caller and why.
+8. **Effectively final and captured variables** – Capture a local int in a lambda and in an anonymous class and read the error when you change it. Then share state through a Counter object and an int[] holder. Explain why the object works.
+9. **this in lambda vs anonymous class** – In an instance method, build a lambda and an anonymous class that print this. Show they print different objects and how Outer.this reaches the enclosing object.
