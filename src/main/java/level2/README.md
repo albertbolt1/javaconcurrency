@@ -46,7 +46,8 @@
 - A private constructor means only code inside the class can create it, so `getInstance()` is the only way in. The lazy version (check `== null`, then create) breaks when two threads call it the first time: both can read `singleton` as null and go on to create it, because a thread can be paused right after the check. The second assignment overwrites the first, so the threads can end up with different objects. The check and the creation together are a critical region (a check-then-act race): they must run by one thread at a time.
 
 ##### 5.0.9 Not shared: extends Thread with an instance field
-- 
+- This is different from S01 (static field): a static field belongs to the class, so there is one copy and all instances share it. An instance field belongs to one object, so every instance created with `new` gets its own copy. Two `extends Thread` objects each increment their own counter, so nothing is shared and there is no race (each ends at exactly the loop count).
+- A primitive `int` has no identity: `System.identityHashCode(int)` boxes it into an `Integer`, so its hash proves nothing about sharing. To check sharing, hash an object (like a `Counter`).
 
 #### 5.1 Broken counter
 - 
