@@ -49,14 +49,17 @@
 - This is different from S01 (static field): a static field belongs to the class, so there is one copy and all instances share it. An instance field belongs to one object, so every instance created with `new` gets its own copy. Two `extends Thread` objects each increment their own counter, so nothing is shared and there is no race (each ends at exactly the loop count).
 - A primitive `int` has no identity: `System.identityHashCode(int)` boxes it into an `Integer`, so its hash proves nothing about sharing. To check sharing, hash an object (like a `Counter`).
 
+##### 5.0.10 this in a lambda vs an anonymous class
+- 
+
 #### 5.1 Broken counter
 - 
 
 #### 5.2 Why it breaks
-- 
+- Running the shared counter with 1, 2, 4 and 8 threads: the more threads, the more updates are lost. With 1 thread the result is always exact because nothing can interfere. (It's a tendency, not a rule, since the results are random.)
 
 #### 5.3 synchronized method
-- 
+- `synchronized` on a method works because when a thread calls `increment()` it does the whole read, add and write before any other thread can start its own: other threads calling a synchronized method on the same object wait until the lock is released. It only protects code that takes the same lock (so all threads must share the same object), and releasing the lock also makes the written value visible to the next thread that takes it.
 
 #### 5.4 synchronized block
 - 

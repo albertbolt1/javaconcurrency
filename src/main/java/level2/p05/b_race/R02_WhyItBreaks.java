@@ -9,7 +9,37 @@ package level2.p05.b_race;
  */
 public class R02_WhyItBreaks {
 
+
+
+    static class Counter {
+        int value=0;
+    }
+
     public static void main(String[] args) throws Exception {
-        // TODO: implement
+
+        for (int numThreads: new int[]{1,2,4,8}) {
+            Counter counter = new Counter();
+            Thread[] threads = new Thread[numThreads];
+
+            for(int i=0;i<numThreads;i++) {
+                threads[i] = new Thread(() -> {
+                    for (int j = 0; j < 100_000; j++) {
+                        counter.value++;
+                    }
+                });
+            }
+
+            for(int i=0;i<numThreads;i++) {
+                threads[i].start();
+            }
+
+            for(int i=0;i<numThreads;i++) {
+                threads[i].join();
+            }
+
+            System.out.println("Final value of counter with " + numThreads + " threads: " + counter.value);
+
+        }
+
     }
 }
