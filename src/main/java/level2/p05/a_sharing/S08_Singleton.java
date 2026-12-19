@@ -23,6 +23,7 @@ class Singleton {
         return singleton;
     }
 } 
+
 public class S08_Singleton {
 
     public static void main(String[] args) throws Exception {
