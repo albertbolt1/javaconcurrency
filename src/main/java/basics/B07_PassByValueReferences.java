@@ -3,9 +3,21 @@ package basics;
 /**
  * Basic Java 7: References and pass by value
  *
- * Write a method that takes an int, a String and a Counter object and tries to change each
- * (reassign the parameter, and change a field). Print the caller's values afterward.
- * Explain which changes are visible to the caller and why.
+ * Goal: know what a method can and cannot change in the caller.
+ *
+ * Setup: `static class Counter { int value; }` inside this class.
+ *
+ * Steps:
+ *  1. Write `static void changeInt(int n)` that sets n = 99. Call it with a local int and
+ *     print the local afterwards.
+ *  2. Write `static void changeString(String s)` that sets s = "changed". Same test.
+ *  3. Write `static void changeField(Counter c)` that sets c.value = 99. Same test.
+ *  4. Write `static void reassign(Counter c)` that sets c = new Counter() and c.value = 99.
+ *     Same test.
+ *
+ * Expected: 1, 2 and 4 leave the caller's values unchanged; 3 changes the caller's object.
+ * Explain in your own words: Java passes a copy of the reference; what does the copy let
+ * you do, and what can you not do?
  */
 public class B07_PassByValueReferences {
 
